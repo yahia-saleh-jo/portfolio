@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport: tells phones to use the real screen width (needed for responsive design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of Yahia Saleh: about, skills, projects and contact.">
+    <title>Yahia Saleh | Portfolio</title>
+
+    <!-- Tab icon drawn with SVG, so no image file is needed -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%2338bdf8'/><text x='50' y='67' font-size='50' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230f172a'>Y</text></svg>">
+
+    <!-- One stylesheet for the whole site -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+        <!-- Logo: clicking it goes back to the top -->
+        <a href="#home" class="navbar__logo">Yahia<span>.</span></a>
+
+        <nav aria-label="Main menu">
+            <ul class="navbar__links" id="navLinks">
+                                    <li><a href="#home" class="navbar__link">Home</a></li>
+                                    <li><a href="#about" class="navbar__link">About</a></li>
+                                    <li><a href="#skills" class="navbar__link">Skills</a></li>
+                                    <li><a href="#projects" class="navbar__link">Projects</a></li>
+                                    <li><a href="#contact" class="navbar__link">Contact</a></li>
+                            </ul>
+        </nav>
+
+        <!-- Hamburger button: visible on phones only (see CSS) -->
+        <button class="navbar__toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="hero">
+    <div class="container hero__inner">
+
+        <div class="hero__text">
+            <p class="hero__hello">Hello, I'm</p>
+            <h1 class="hero__name">Yahia Saleh</h1>
+
+            <!-- JavaScript reads data-titles and types them one by one -->
+            <h2 class="hero__title">
+                <span id="typed" data-titles="[&quot;Flutter Developer&quot;,&quot;Mobile App Developer&quot;,&quot;Computer Science Graduate&quot;]">Flutter Developer</span><span class="hero__cursor">|</span>
+            </h2>
+
+            <p class="hero__intro">I build fast, clean mobile apps with Flutter, from the first screen to the App Store and Google Play.</p>
+
+            <div class="hero__buttons">
+                <a href="#projects" class="btn btn--primary">View my work</a>
+                <a href="#contact" class="btn btn--outline">Contact me</a>
+            </div>
+        </div>
+
+        <div class="hero__image">
+                            <div class="avatar avatar--initials" aria-hidden="true">YS</div>
+                    </div>
+
+    </div>
+</section>
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section__title">About <span>Me</span></h2>
+
+        <div class="about">
+            <!-- Left: bio paragraphs -->
+            <div class="about__text reveal">
+                                    <p>I&#039;m Yahia Saleh, a Flutter developer from Amman, Jordan. I graduated in Computer Science from the German Jordanian University in June 2026.</p>
+                                    <p>Since September 2026 I have been working as a Flutter developer at Levant Team, where I build the employee-facing side of a company management app with a Django back end, in a team with code reviews.</p>
+                                    <p>I have published apps on the App Store and Google Play. Outside work I tutor BTEC students in programming.</p>
+                
+                            </div>
+
+            <!-- Right: quick facts list -->
+            <ul class="about__facts reveal">
+                                    <li><strong>Name:</strong> Yahia Saleh</li>
+                                    <li><strong>Location:</strong> Khalda, Amman, Jordan</li>
+                                    <li><strong>Degree:</strong> B.Sc. Computer Science</li>
+                                    <li><strong>University:</strong> German Jordanian University (2026)</li>
+                                    <li><strong>Current:</strong> Flutter Developer at Levant Team</li>
+                                    <li><strong>Languages:</strong> Arabic, English</li>
+                            </ul>
+        </div>
+    </div>
+</section>
+<section id="skills" class="section section--alt">
+    <div class="container">
+        <h2 class="section__title">My <span>Skills</span></h2>
+
+        <div class="skills">
+                            <div class="skills__group reveal">
+                    <h3 class="skills__group-title">Mobile</h3>
+
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>Flutter</span>
+                                <span>90%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="Flutter"
+                                 aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="90"></div>
+                            </div>
+                        </div>
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>Dart</span>
+                                <span>90%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="Dart"
+                                 aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="90"></div>
+                            </div>
+                        </div>
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>App Store &amp; Google Play publishing</span>
+                                <span>80%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="App Store &amp; Google Play publishing"
+                                 aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="80"></div>
+                            </div>
+                        </div>
+                                    </div>
+                            <div class="skills__group reveal">
+                    <h3 class="skills__group-title">Back-end &amp; APIs</h3>
+
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>REST APIs (Django back end)</span>
+                                <span>75%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="REST APIs (Django back end)"
+                                 aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="75"></div>
+                            </div>
+                        </div>
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>PHP</span>
+                                <span>60%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="PHP"
+                                 aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="60"></div>
+                            </div>
+                        </div>
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>Databases (SQL)</span>
+                                <span>65%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="Databases (SQL)"
+                                 aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="65"></div>
+                            </div>
+                        </div>
+                                    </div>
+                            <div class="skills__group reveal">
+                    <h3 class="skills__group-title">Web</h3>
+
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>HTML5</span>
+                                <span>85%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="HTML5"
+                                 aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="85"></div>
+                            </div>
+                        </div>
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>CSS3</span>
+                                <span>80%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="CSS3"
+                                 aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="80"></div>
+                            </div>
+                        </div>
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>JavaScript</span>
+                                <span>70%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="JavaScript"
+                                 aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="70"></div>
+                            </div>
+                        </div>
+                                    </div>
+                            <div class="skills__group reveal">
+                    <h3 class="skills__group-title">Tools &amp; Teamwork</h3>
+
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>Git &amp; GitHub</span>
+                                <span>80%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="Git &amp; GitHub"
+                                 aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="80"></div>
+                            </div>
+                        </div>
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>Code review</span>
+                                <span>75%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="Code review"
+                                 aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="75"></div>
+                            </div>
+                        </div>
+                                            <div class="skill">
+                            <div class="skill__head">
+                                <span>Teaching (BTEC)</span>
+                                <span>85%</span>
+                            </div>
+                            <!-- role="progressbar" lets screen readers announce the level -->
+                            <div class="skill__bar" role="progressbar" aria-label="Teaching (BTEC)"
+                                 aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                <div class="skill__fill" data-level="85"></div>
+                            </div>
+                        </div>
+                                    </div>
+                    </div>
+    </div>
+</section>
+<section id="projects" class="section">
+    <div class="container">
+        <h2 class="section__title">My <span>Projects</span></h2>
+
+        <!-- Filter buttons, built from $categories -->
+        <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filters__btn is-active" data-filter="all">All</button>
+                            <button class="filters__btn" data-filter="work">Work &amp; Training</button>
+                            <button class="filters__btn" data-filter="study">Study</button>
+                            <button class="filters__btn" data-filter="personal">Personal</button>
+                    </div>
+
+        <div class="projects">
+                            <article class="card reveal" data-category="work">
+                    <div class="card__cover" aria-hidden="true">🏢</div>
+
+                    <div class="card__body">
+                        <span class="card__tag">Work &amp; Training</span>
+                        <h3 class="card__title">Company Management App (Employee side)</h3>
+                        <p class="card__desc">The employee-facing interface of an internal company app at Levant Team, built in Flutter and connected to a Django back end, developed with code reviews.</p>
+
+                        <ul class="card__tech">
+                                                            <li>Flutter</li>
+                                                            <li>Dart</li>
+                                                            <li>Django API</li>
+                                                            <li>Git</li>
+                                                    </ul>
+
+                        <div class="card__links">
+                                                                                </div>
+                    </div>
+                </article>
+                            <article class="card reveal" data-category="personal">
+                    <div class="card__cover" aria-hidden="true">🚀</div>
+
+                    <div class="card__body">
+                        <span class="card__tag">Personal</span>
+                        <h3 class="card__title">Published Mobile Apps</h3>
+                        <p class="card__desc">Apps I built and published on the App Store and Google Play.</p>
+
+                        <ul class="card__tech">
+                                                            <li>Flutter</li>
+                                                            <li>iOS</li>
+                                                            <li>Android</li>
+                                                    </ul>
+
+                        <div class="card__links">
+                                                                                </div>
+                    </div>
+                </article>
+                            <article class="card reveal" data-category="personal">
+                    <div class="card__cover" aria-hidden="true">🅿️</div>
+
+                    <div class="card__body">
+                        <span class="card__tag">Personal</span>
+                        <h3 class="card__title">ParkSmart: Mall Parking Booking</h3>
+                        <p class="card__desc">A booking website for a mall with 4 garages around it: live site plan, 500 spots over multiple levels, VIP parking at the main entrance, EV charging, automatic pricing and booking codes.</p>
+
+                        <ul class="card__tech">
+                                                            <li>JavaScript</li>
+                                                            <li>HTML</li>
+                                                            <li>CSS</li>
+                                                            <li>LocalStorage</li>
+                                                    </ul>
+
+                        <div class="card__links">
+                                                            <a href="https://yahia-saleh-jo.github.io/parksmart/" class="card__link">Live demo &rarr;</a>
+                                                                                        <a href="https://github.com/yahia-saleh-jo/parksmart" class="card__link" target="_blank" rel="noopener">View code &rarr;</a>
+                                                    </div>
+                    </div>
+                </article>
+                            <article class="card reveal" data-category="personal">
+                    <div class="card__cover" aria-hidden="true">🌐</div>
+
+                    <div class="card__body">
+                        <span class="card__tag">Personal</span>
+                        <h3 class="card__title">Personal Portfolio</h3>
+                        <p class="card__desc">This website: a responsive portfolio with a working PHP contact form.</p>
+
+                        <ul class="card__tech">
+                                                            <li>HTML</li>
+                                                            <li>CSS</li>
+                                                            <li>JavaScript</li>
+                                                            <li>PHP</li>
+                                                    </ul>
+
+                        <div class="card__links">
+                                                                                        <a href="https://github.com/yahia-saleh-jo/portfolio" class="card__link" target="_blank" rel="noopener">View code &rarr;</a>
+                                                    </div>
+                    </div>
+                </article>
+                    </div>
+    </div>
+</section>
+<section id="contact" class="section section--alt">
+    <div class="container">
+        <h2 class="section__title">Contact <span>Me</span></h2>
+
+        <div class="contact">
+            <!-- Left: contact details -->
+            <div class="contact__info reveal">
+                <p>Have a question or an idea? Send me a message and I'll reply soon.</p>
+                <p>📧 <a href="mailto:yahiaessa9@gmail.com">yahiaessa9@gmail.com</a></p>
+                <p>📞 <a href="tel:+962793284777" dir="ltr">+962793284777</a></p>
+                <p>💬 <a href="https://wa.me/962793284777" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+                <p>📍 Khalda, Amman, Jordan</p>
+
+                <div class="contact__socials">
+                                                                    <a href="https://github.com/yahia-saleh-jo" target="_blank" rel="noopener">GitHub</a>
+                                                            </div>
+            </div>
+
+            <!-- Right: the form. novalidate = we use our own JavaScript checks -->
+            <form class="form reveal" id="contactForm" action="handlers/contact-handler.php" method="POST" novalidate
+                  data-mode="static" data-email="yahiaessa9@gmail.com">
+
+                <!-- Honeypot: hidden from people; spam bots fill it and get ignored -->
+                <input type="text" name="website" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                <label class="form__field">Name
+                    <input type="text" name="name" required maxlength="100">
+                </label>
+                <label class="form__field">Email
+                    <input type="email" name="email" required maxlength="150">
+                </label>
+                <label class="form__field">Subject
+                    <input type="text" name="subject" maxlength="150">
+                </label>
+                <label class="form__field">Message
+                    <textarea name="message" rows="5" required maxlength="2000"></textarea>
+                </label>
+
+                <button type="submit" class="btn btn--primary">Send message</button>
+
+                <!-- role="status": screen readers read the result out loud -->
+                <p class="form__status " id="formStatus" role="status">
+                                    </p>
+            </form>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Yahia Saleh. Built with HTML, CSS, JavaScript &amp; PHP.</p>
+    </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

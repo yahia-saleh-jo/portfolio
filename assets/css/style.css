@@ -1,0 +1,791 @@
+/* ==========================================================================
+   assets/css/style.css
+   --------------------------------------------------------------------------
+   Table of contents
+     1. Variables      (colors, sizes: change the whole look from here)
+     2. Reset & base   (same starting point in every browser)
+     3. Utilities      (container, buttons, section titles)
+     4. Navbar
+     5. Home (hero)
+     6. About
+     7. Skills
+     8. Projects
+     9. Contact & form
+    10. Footer & back-to-top
+    11. Animations
+    12. Responsive     (tablet and phone layouts)
+
+   Naming: BEM style  ->  block__element--modifier
+     .card            the block
+     .card__title     a part inside the block
+     .btn--primary    a variation of the block
+     .is-active       a state that JavaScript adds or removes
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Variables
+   Defined once on :root, used everywhere with var(--name).
+   ========================================================================== */
+:root {
+  /* Colors */
+  --color-bg:        #0f172a;   /* page background (dark navy) */
+  --color-bg-alt:    #111c33;   /* background of every second section */
+  --color-surface:   #1e293b;   /* cards, form, boxes */
+  --color-border:    #334155;
+  --color-text:      #e2e8f0;   /* main text */
+  --color-muted:     #94a3b8;   /* secondary text */
+  --color-primary:   #38bdf8;   /* sky blue accent */
+  --color-secondary: #818cf8;   /* violet accent */
+  --color-success:   #4ade80;
+  --color-error:     #f87171;
+
+  /* Gradient used on buttons, bars and avatar */
+  --gradient: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+
+  /* Sizes */
+  --nav-height: 70px;
+  --radius:     12px;
+  --max-width:  1100px;
+
+  /* Font: system fonts load instantly (no download) */
+  --font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Shared animation speed */
+  --transition: 0.3s ease;
+}
+
+
+/* ==========================================================================
+   2. Reset & base
+   ========================================================================== */
+
+/* box-sizing: border-box -> width includes padding and border (easier math) */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;                      /* smooth scroll for #links */
+  scroll-padding-top: var(--nav-height);        /* sections don't hide under the fixed navbar */
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;   /* images never overflow their box */
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Visible focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   3. Utilities
+   ========================================================================== */
+
+/* Centers content and limits its width on big screens */
+.container {
+  width: 90%;
+  max-width: var(--max-width);
+  margin-inline: auto;   /* auto left + right margin = centered */
+}
+
+.section {
+  padding-block: 90px;
+}
+
+.section--alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section__title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 50px;
+}
+
+.section__title span {
+  color: var(--color-primary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 2px solid var(--color-primary);
+  border-radius: 30px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-3px);   /* lifts the button slightly */
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+
+/* ==========================================================================
+   4. Navbar
+   position: fixed keeps it at the top while scrolling.
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;                          /* stays above other content */
+  background-color: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);            /* frosted glass effect */
+  transition: box-shadow var(--transition);
+}
+
+/* JavaScript adds .is-scrolled after the visitor scrolls a little */
+.navbar.is-scrolled {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Flexbox: logo on the left, links on the right */
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+}
+
+.navbar__logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.navbar__logo span {
+  color: var(--color-primary);
+}
+
+.navbar__links {
+  display: flex;
+  gap: 28px;
+}
+
+.navbar__link {
+  position: relative;
+  color: var(--color-text);
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+/* Underline that grows from 0 to 100% on hover or when active */
+.navbar__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width var(--transition);
+}
+
+.navbar__link:hover::after,
+.navbar__link.is-active::after {
+  width: 100%;
+}
+
+.navbar__link.is-active {
+  color: var(--color-primary);
+}
+
+/* Hamburger button: hidden on desktop, shown in the phone media query */
+.navbar__toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.navbar__toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  margin: 5px 0;
+  background-color: var(--color-text);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+
+/* ==========================================================================
+   5. Home (hero)
+   ========================================================================== */
+.hero {
+  min-height: 100vh;                     /* at least the full screen height */
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero__hello {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* clamp(min, preferred, max): font grows with the screen but stays in range */
+.hero__name {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.1;
+}
+
+.hero__title {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--color-secondary);
+  min-height: 2.6rem;                    /* stops the page jumping while typing */
+  margin-block: 10px;
+}
+
+.hero__cursor {
+  animation: blink 1s infinite;
+}
+
+.hero__intro {
+  color: var(--color-muted);
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;                       /* buttons go on two lines if needed */
+  gap: 14px;
+}
+
+.avatar {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;                    /* perfect circle */
+  object-fit: cover;                     /* crop the photo, don't stretch it */
+  border: 4px solid var(--color-primary);
+  box-shadow: 0 0 40px rgba(56, 189, 248, 0.35);
+  animation: float 4s ease-in-out infinite;
+}
+
+.avatar--initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--color-bg);
+  background: var(--gradient);
+}
+
+
+/* ==========================================================================
+   6. About
+   CSS Grid: two columns, the text column is wider (1.4 : 1).
+   ========================================================================== */
+.about {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.about__text p {
+  color: var(--color-muted);
+  margin-bottom: 16px;
+}
+
+.about__facts {
+  background-color: var(--color-surface);
+  padding: 24px;
+  border-radius: var(--radius);
+}
+
+.about__facts li {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.about__facts li:last-child {
+  border-bottom: 0;
+}
+
+.about__facts strong {
+  color: var(--color-primary);
+}
+
+
+/* ==========================================================================
+   7. Skills
+   ========================================================================== */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);  /* two equal columns */
+  gap: 30px;
+}
+
+.skills__group {
+  background-color: var(--color-surface);
+  padding: 28px;
+  border-radius: var(--radius);
+}
+
+.skills__group-title {
+  margin-bottom: 20px;
+  color: var(--color-primary);
+}
+
+.skill + .skill {
+  margin-top: 18px;                       /* space between skills, not before the first */
+}
+
+.skill__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.skill__bar {
+  height: 10px;
+  background-color: var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Starts at width 0; JavaScript sets the real width and it animates */
+.skill__fill {
+  width: 0;
+  height: 100%;
+  background: var(--gradient);
+  border-radius: 10px;
+  transition: width 1.2s ease;
+}
+
+
+/* ==========================================================================
+   8. Projects
+   ========================================================================== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.filters__btn {
+  padding: 8px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.filters__btn:hover,
+.filters__btn.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* auto-fill + minmax: as many 250px+ columns as fit -> responsive without media queries */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* JavaScript adds .is-hidden to cards that don't match the filter */
+.card.is-hidden {
+  display: none;
+}
+
+.card__cover {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+  background: linear-gradient(135deg, #1e3a5f, #312e81);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                                /* body fills the card so links line up */
+  padding: 20px;
+}
+
+.card__tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background-color: rgba(56, 189, 248, 0.15);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+}
+
+.card__title {
+  margin-block: 8px;
+}
+
+.card__desc {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 14px;
+}
+
+.card__tech li {
+  padding: 2px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: var(--color-secondary);
+}
+
+.card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;                       /* pushes the links to the bottom of the card */
+}
+
+.card__link {
+  font-weight: 600;
+}
+
+
+/* ==========================================================================
+   9. Contact & form
+   ========================================================================== */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+}
+
+.contact__info p {
+  color: var(--color-muted);
+  margin-bottom: 14px;
+}
+
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.contact__socials a {
+  padding: 6px 16px;
+  border: 1px solid var(--color-primary);
+  border-radius: 20px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.contact__socials a:hover {
+  background-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius);
+}
+
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form__field input,
+.form__field textarea {
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;                       /* textarea can grow taller only */
+  transition: border-color var(--transition);
+}
+
+.form__field input:focus,
+.form__field textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* JavaScript adds .is-invalid to a field with a wrong value */
+.form__field .is-invalid {
+  border-color: var(--color-error);
+}
+
+/* Honeypot field: moved off screen, so people never see it */
+.form__trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.form__status {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.form__status.is-ok    { color: var(--color-success); }
+.form__status.is-error { color: var(--color-error); }
+
+
+/* ==========================================================================
+   10. Footer & back-to-top
+   ========================================================================== */
+.footer {
+  padding-block: 26px;
+  border-top: 1px solid var(--color-surface);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: var(--color-bg);
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0;                             /* hidden until JavaScript adds .is-visible */
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.to-top:hover {
+  transform: translateY(-3px);
+}
+
+
+/* ==========================================================================
+   11. Animations
+   ========================================================================== */
+
+/* Typing cursor blinks */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Avatar floats up and down */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* Elements with .reveal fade in when JavaScript adds .is-visible */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect visitors who turned off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+
+/* ==========================================================================
+   12. Responsive
+   Mobile layouts. A media query applies its rules only when the screen
+   matches, e.g. (max-width: 900px) = screens 900px wide or less.
+   ========================================================================== */
+
+/* ---------- Tablet (900px and below) ---------- */
+@media (max-width: 900px) {
+  /* Hero: photo on top, text below, centered */
+  .hero__inner {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding-block: 40px;
+  }
+
+  .hero__intro {
+    margin-inline: auto;
+  }
+
+  .hero__buttons {
+    justify-content: center;
+  }
+
+  .avatar {
+    width: 220px;
+    height: 220px;
+  }
+
+  /* Two-column grids become one column */
+  .about,
+  .skills,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Phone (700px and below) ---------- */
+@media (max-width: 700px) {
+  .section {
+    padding-block: 70px;
+  }
+
+  .section__title {
+    font-size: 1.8rem;
+  }
+
+  /* Show the hamburger button */
+  .navbar__toggle {
+    display: block;
+  }
+
+  /* Links become a drop-down panel, closed by default (max-height: 0) */
+  .navbar__links {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    background-color: var(--color-bg);
+    transition: max-height 0.35s ease;
+  }
+
+  /* JavaScript adds .is-open when the hamburger is clicked */
+  .navbar__links.is-open {
+    max-height: 320px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  .navbar__link {
+    display: block;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .navbar__link::after {
+    display: none;
+  }
+
+  /* Hamburger turns into an X */
+  .navbar__toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .navbar__toggle.is-open span:nth-child(2) { opacity: 0; }
+  .navbar__toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .form,
+  .skills__group {
+    padding: 20px;
+  }
+}
