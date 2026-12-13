@@ -103,6 +103,15 @@ $projects = [
         'link'     => '',
     ],
     [
+        'title'    => 'ParkSmart: Mall Parking Booking',
+        'category' => 'personal',
+        'icon'     => '🅿️',
+        'desc'     => 'A website for booking a parking spot in a mall garage: live map of 3 floors, EV and accessible spots, automatic pricing, booking codes and cancellation.',
+        'tech'     => ['JavaScript', 'HTML', 'CSS', 'LocalStorage'],
+        'link'     => 'https://github.com/yahia-saleh-jo/portfolio/tree/main/projects/mall-parking',
+        'demo'     => 'projects/mall-parking/',   // opens the live app
+    ],
+    [
         'title'    => 'Kernel Panic (YouTube)',
         'category' => 'personal',
         'icon'     => '🎬',
