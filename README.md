@@ -40,7 +40,7 @@ portfolio/
 │   ├── js/main.js             # All interactions
 │   └── images/                # profile.jpg goes here
 ├── projects/
-│   └── masroofi/              # Masroofi expense tracker (live demo, JS app)
+│   └── ...                    # Live demos of projects (optional)
 ├── storage/messages/          # Saved contact messages (ignored by Git)
 ├── .github/workflows/
 │   └── deploy.yml             # Publishes the site to GitHub Pages

@@ -103,15 +103,6 @@ $projects = [
         'link'     => '',
     ],
     [
-        'title'    => 'Masroofi: Expense Tracker',
-        'category' => 'personal',
-        'icon'     => '💰',
-        'desc'     => 'A budget and expense tracker web app: monthly budget with alerts, spending chart, search and CSV export. Data is saved in the browser.',
-        'tech'     => ['JavaScript', 'Canvas', 'LocalStorage', 'CSS Grid'],
-        'link'     => '',
-        'demo'     => 'projects/masroofi/',   // opens the live app
-    ],
-    [
         'title'    => 'Kernel Panic (YouTube)',
         'category' => 'personal',
         'icon'     => '🎬',
