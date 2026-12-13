@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masroofi: a personal budget and expense tracker that runs in the browser.">
+  <title>Masroofi | Expense Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <h1 class="brand">💰 Masroofi <small>مصروفي</small></h1>
+      <a href="../../#projects" class="back" id="backLink">&larr; Portfolio</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== Month picker + summary cards ===== -->
+    <section class="toolbar" aria-label="Month">
+      <button class="icon-btn" id="prevMonth" aria-label="Previous month">&lsaquo;</button>
+      <h2 id="monthLabel">Month</h2>
+      <button class="icon-btn" id="nextMonth" aria-label="Next month">&rsaquo;</button>
+    </section>
+
+    <section class="summary" aria-label="Summary">
+      <article class="stat stat--income">
+        <span class="stat__label">Income</span>
+        <strong class="stat__value" id="totalIncome">0.00</strong>
+      </article>
+      <article class="stat stat--expense">
+        <span class="stat__label">Expenses</span>
+        <strong class="stat__value" id="totalExpense">0.00</strong>
+      </article>
+      <article class="stat stat--balance">
+        <span class="stat__label">Balance</span>
+        <strong class="stat__value" id="balance">0.00</strong>
+      </article>
+    </section>
+
+    <!-- ===== Budget progress ===== -->
+    <section class="panel budget">
+      <div class="budget__head">
+        <h3>Monthly budget</h3>
+        <form id="budgetForm" class="budget__form">
+          <label class="sr-only" for="budgetInput">Budget (JOD)</label>
+          <input type="number" id="budgetInput" min="0" step="1" placeholder="e.g. 400">
+          <button class="btn btn--small" type="submit">Set</button>
+        </form>
+      </div>
+      <div class="progress"><div class="progress__fill" id="budgetFill"></div></div>
+      <p class="budget__text" id="budgetText">Set a budget to track your spending.</p>
+    </section>
+
+    <div class="grid">
+      <!-- ===== Add transaction ===== -->
+      <section class="panel">
+        <h3>Add transaction</h3>
+        <form id="txForm" class="tx-form" novalidate>
+          <div class="segmented" role="radiogroup" aria-label="Type">
+            <label><input type="radio" name="type" value="expense" checked><span>Expense</span></label>
+            <label><input type="radio" name="type" value="income"><span>Income</span></label>
+          </div>
+          <label>Amount (JOD)
+            <input type="number" name="amount" min="0.01" step="0.01" required placeholder="0.00">
+          </label>
+          <label>Category
+            <select name="category" id="categorySelect"></select>
+          </label>
+          <label>Note
+            <input type="text" name="note" maxlength="60" placeholder="e.g. Lunch with friends">
+          </label>
+          <label>Date
+            <input type="date" name="date" required>
+          </label>
+          <button class="btn" type="submit">Add</button>
+          <p class="form-error" id="formError" role="alert"></p>
+        </form>
+      </section>
+
+      <!-- ===== Chart ===== -->
+      <section class="panel">
+        <h3>Spending by category</h3>
+        <div class="chart">
+          <canvas id="chart" width="260" height="260" aria-label="Spending by category chart" role="img"></canvas>
+          <ul class="legend" id="legend"></ul>
+        </div>
+        <p class="empty" id="chartEmpty">No expenses this month yet.</p>
+      </section>
+    </div>
+
+    <!-- ===== Transactions list ===== -->
+    <section class="panel">
+      <div class="list-head">
+        <h3>Transactions</h3>
+        <div class="list-actions">
+          <input type="search" id="search" placeholder="Search..." aria-label="Search transactions">
+          <button class="btn btn--small btn--ghost" id="exportBtn">Export CSV</button>
+          <button class="btn btn--small btn--ghost" id="demoBtn">Load demo data</button>
+        </div>
+      </div>
+      <ul class="tx-list" id="txList"></ul>
+      <p class="empty" id="listEmpty">No transactions this month.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot wrap">
+    <p>Masroofi by Yahia Saleh. Your data stays in this browser (LocalStorage).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Masroofi - styles
+   Same color system as the portfolio, so both feel like one product.
+   ========================================================================== */
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --income: #4ade80;
+  --expense: #f87171;
+  --warn: #fbbf24;
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.wrap { width: 92%; max-width: 1000px; margin-inline: auto; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+
+/* ---------- Top bar ---------- */
+.topbar { border-bottom: 1px solid var(--surface); }
+.topbar__inner { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.brand { font-size: 1.3rem; }
+.brand small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.back { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+/* ---------- Month toolbar ---------- */
+.toolbar { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 26px 0 18px; }
+.toolbar h2 { min-width: 200px; text-align: center; font-size: 1.4rem; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 1.5rem; cursor: pointer;
+}
+.icon-btn:hover { border-color: var(--primary); }
+
+/* ---------- Summary cards ---------- */
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+.stat { background: var(--surface); border-radius: var(--radius); padding: 18px; border-top: 4px solid; }
+.stat--income  { border-color: var(--income); }
+.stat--expense { border-color: var(--expense); }
+.stat--balance { border-color: var(--primary); }
+.stat__label { color: var(--muted); font-size: .9rem; display: block; }
+.stat__value { font-size: 1.6rem; }
+
+/* ---------- Panels ---------- */
+.panel { background: var(--surface); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
+.panel h3 { margin-bottom: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid .panel { margin-bottom: 0; }
+.grid { margin-bottom: 18px; }
+
+/* ---------- Buttons & inputs ---------- */
+.btn {
+  background: var(--primary); color: var(--bg); border: 0; border-radius: 10px;
+  padding: 11px 18px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn--small { padding: 7px 14px; font-size: .9rem; }
+.btn--ghost { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+
+input, select {
+  width: 100%; padding: 10px 12px; border-radius: 10px; font: inherit;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+}
+input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+/* ---------- Budget ---------- */
+.budget__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.budget__head h3 { margin: 0; }
+.budget__form { display: flex; gap: 8px; }
+.budget__form input { width: 130px; }
+.progress { height: 12px; background: var(--border); border-radius: 10px; overflow: hidden; margin: 16px 0 8px; }
+.progress__fill { height: 100%; width: 0; background: var(--income); transition: width .5s, background .3s; }
+.progress__fill.is-warn { background: var(--warn); }
+.progress__fill.is-over { background: var(--expense); }
+.budget__text { color: var(--muted); font-size: .95rem; }
+
+/* ---------- Add form ---------- */
+.tx-form { display: flex; flex-direction: column; gap: 12px; }
+.tx-form label { display: flex; flex-direction: column; gap: 5px; font-size: .9rem; font-weight: 600; }
+.segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border-radius: 10px; padding: 4px; }
+.segmented label { display: block; }
+.segmented input { position: absolute; opacity: 0; width: 1px; }
+.segmented span { display: block; text-align: center; padding: 8px; border-radius: 8px; cursor: pointer; color: var(--muted); }
+.segmented input:checked + span { background: var(--surface); color: var(--text); }
+.segmented input[value="expense"]:checked + span { color: var(--expense); }
+.segmented input[value="income"]:checked + span { color: var(--income); }
+.segmented input:focus-visible + span { outline: 2px solid var(--primary); }
+.form-error { color: var(--expense); min-height: 1.2em; font-size: .9rem; }
+
+/* ---------- Chart ---------- */
+.chart { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.chart canvas { max-width: 220px; height: auto; }
+.legend { list-style: none; font-size: .9rem; }
+.legend li { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend b { margin-left: auto; padding-left: 12px; }
+
+/* ---------- Transactions list ---------- */
+.list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.list-head h3 { margin: 0; }
+.list-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.list-actions input { width: 160px; }
+.tx-list { list-style: none; }
+.tx {
+  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px;
+  padding: 12px 4px; border-bottom: 1px solid var(--border);
+}
+.tx:last-child { border-bottom: 0; }
+.tx__icon { font-size: 1.4rem; }
+.tx__note { font-weight: 600; }
+.tx__meta { color: var(--muted); font-size: .85rem; }
+.tx__amount { font-weight: 700; }
+.tx__amount.is-income  { color: var(--income); }
+.tx__amount.is-expense { color: var(--expense); }
+.tx__delete { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 4px 8px; }
+.tx__delete:hover { color: var(--expense); }
+
+.empty { color: var(--muted); text-align: center; padding: 14px; }
+.foot { color: var(--muted); font-size: .85rem; text-align: center; padding: 20px 0 30px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  .summary { grid-template-columns: 1fr 1fr; }
+  .stat--balance { grid-column: span 2; }
+  .stat__value { font-size: 1.3rem; }
+  .list-actions, .list-actions input { width: 100%; }
+}

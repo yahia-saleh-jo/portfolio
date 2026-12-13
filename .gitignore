@@ -1,0 +1,7 @@
+# Saved contact-form messages (private data)
+storage/messages/*.csv
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db

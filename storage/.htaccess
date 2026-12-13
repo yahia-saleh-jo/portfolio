@@ -1,0 +1,7 @@
+# Stop visitors from opening saved messages in the browser (Apache servers, e.g. XAMPP).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Deny from all
+</IfModule>

@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------------------
+# Publishes the site to GitHub Pages on every push to the main branch.
+#
+# GitHub Pages only serves static files (HTML, CSS, JS) and can't run PHP.
+# So this workflow runs PHP once on GitHub's server to turn index.php into
+# a plain index.html, then publishes that together with assets/ and projects/.
+# ---------------------------------------------------------------------------
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build the static site with PHP
+        run: |
+          mkdir -p _site
+          STATIC_SITE=1 php index.php > _site/index.html
+          cp -r assets projects _site/
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
