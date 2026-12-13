@@ -40,7 +40,7 @@ portfolio/
 │   ├── js/main.js             # All interactions
 │   └── images/                # profile.jpg goes here
 ├── projects/
-│   └── mall-parking/          # ParkSmart: mall parking booking (live demo)
+│   └── ...                    # Optional live demos (ParkSmart now has its own repo)
 ├── storage/messages/          # Saved contact messages (ignored by Git)
 ├── .github/workflows/
 │   └── deploy.yml             # Publishes the site to GitHub Pages

@@ -83,7 +83,7 @@ $categories = [
  * 'category' must be one of the keys above: work, study or personal.
  * 'icon' is an emoji shown on the card.
  * 'link'  '' = no "View project" button.
- * 'demo'  optional: a page inside this site that runs the project live. */
+ * 'demo'  optional: a link to the live, working version of the project. */
 $projects = [
     [
         'title'    => 'Company Management App (Employee side)',
@@ -108,8 +108,8 @@ $projects = [
         'icon'     => '🅿️',
         'desc'     => 'A website for booking a parking spot in a mall garage: live map of 3 floors, EV and accessible spots, automatic pricing, booking codes and cancellation.',
         'tech'     => ['JavaScript', 'HTML', 'CSS', 'LocalStorage'],
-        'link'     => 'https://github.com/yahia-saleh-jo/portfolio/tree/main/projects/mall-parking',
-        'demo'     => 'projects/mall-parking/',   // opens the live app
+        'link'     => 'https://github.com/yahia-saleh-jo/parksmart',
+        'demo'     => 'https://yahia-saleh-jo.github.io/parksmart/',   // its own website
     ],
     [
         'title'    => 'Kernel Panic (YouTube)',
