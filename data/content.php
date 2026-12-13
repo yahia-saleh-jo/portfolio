@@ -94,15 +94,6 @@ $projects = [
         'link'     => '',  // private company project
     ],
     [
-        'title'    => 'Al-Manaseer Group Project',
-        'category' => 'work',
-        'icon'     => '📱',
-        // TODO: describe what the app does in one sentence
-        'desc'     => 'A Flutter app built for Al-Manaseer Group.',
-        'tech'     => ['Flutter', 'Dart'],
-        'link'     => '',
-    ],
-    [
         // TODO: put the real app name and store link
         'title'    => 'Published Mobile Apps',
         'category' => 'personal',
