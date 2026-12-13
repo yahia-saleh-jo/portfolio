@@ -22,10 +22,13 @@ $status = $_GET['status'] ?? '';
             <div class="contact__info reveal">
                 <p>Have a question or an idea? Send me a message and I'll reply soon.</p>
                 <p>📧 <a href="mailto:<?= e($profile['email']) ?>"><?= e($profile['email']) ?></a></p>
+                <p>📞 <a href="tel:<?= e($profile['phone']) ?>" dir="ltr"><?= e($profile['phone']) ?></a></p>
+                <p>💬 <a href="https://wa.me/<?= e(ltrim($profile['phone'], '+')) ?>" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
                 <p>📍 <?= e($profile['location']) ?></p>
 
                 <div class="contact__socials">
                     <?php foreach ($profile['socials'] as $label => $url): ?>
+                        <?php if ($url === '#') continue; // skip links that aren't filled in yet ?>
                         <a href="<?= e($url) ?>" target="_blank" rel="noopener"><?= e($label) ?></a>
                     <?php endforeach; ?>
                 </div>

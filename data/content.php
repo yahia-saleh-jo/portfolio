@@ -20,10 +20,10 @@ $profile = [
     'cv'        => '',                          // TODO: e.g. 'assets/files/cv.pdf' to show a "Download CV" button
     'location'  => 'Khalda, Amman, Jordan',
     'email'     => OWNER_EMAIL,                 // comes from config/config.php
+    'phone'     => '+962793284777',             // also used for the WhatsApp link
     'socials'   => [
         'GitHub'   => 'https://github.com/yahia-saleh-jo',
         'LinkedIn' => '#',                      // TODO: your LinkedIn link
-        'YouTube'  => '#',                      // TODO: your Kernel Panic channel link
     ],
 ];
 
@@ -33,7 +33,7 @@ $about = [
     'paragraphs' => [
         "I'm Yahia Saleh, a Flutter developer from Amman, Jordan. I graduated in Computer Science from the German Jordanian University in June 2026.",
         "Since September 2026 I have been working as a Flutter developer at Levant Team, where I build the employee-facing side of a company management app with a Django back end, in a team with code reviews.",
-        "I have published apps on the App Store and Google Play. Outside work I run Kernel Panic, a YouTube channel of animated stories about real tech disasters, and I tutor BTEC students in programming.",
+        "I have published apps on the App Store and Google Play. Outside work I tutor BTEC students in programming.",
     ],
     // Small facts list.
     'facts' => [
@@ -110,14 +110,6 @@ $projects = [
         'tech'     => ['JavaScript', 'HTML', 'CSS', 'LocalStorage'],
         'link'     => 'https://github.com/yahia-saleh-jo/parksmart',
         'demo'     => 'https://yahia-saleh-jo.github.io/parksmart/',   // its own website
-    ],
-    [
-        'title'    => 'Kernel Panic (YouTube)',
-        'category' => 'personal',
-        'icon'     => '🎬',
-        'desc'     => 'An English YouTube channel of animated stories about real tech disasters and what we can learn from them.',
-        'tech'     => ['Writing', 'Animation', 'Video editing'],
-        'link'     => '',  // TODO: channel link
     ],
     [
         'title'    => 'Personal Portfolio',

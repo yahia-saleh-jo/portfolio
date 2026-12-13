@@ -15,8 +15,7 @@ define('DEBUG', true);
 define('SITE_NAME', 'Yahia Saleh');
 
 // The email address that receives messages from the contact form.
-// TODO: replace with your real email.
-define('OWNER_EMAIL', 'your.email@example.com');
+define('OWNER_EMAIL', 'yahiaessa9@gmail.com');
 
 // Folder where contact-form messages are saved as a CSV file.
 // __DIR__ is the folder of this file (config), so we go up one level with "/..".
