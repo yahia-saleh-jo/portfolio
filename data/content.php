@@ -134,6 +134,6 @@ $projects = [
         'icon'     => '🌐',
         'desc'     => 'This website: a responsive portfolio with a working PHP contact form.',
         'tech'     => ['HTML', 'CSS', 'JavaScript', 'PHP'],
-        'link'     => 'https://github.com/yahia-saleh-jo',
+        'link'     => 'https://github.com/yahia-saleh-jo/portfolio',
     ],
 ];
