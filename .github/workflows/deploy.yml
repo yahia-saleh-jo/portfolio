@@ -3,7 +3,9 @@
 #
 # GitHub Pages only serves static files (HTML, CSS, JS) and can't run PHP.
 # So this workflow runs PHP once on GitHub's server to turn index.php into
-# a plain index.html, then publishes that together with assets/ and projects/.
+# a plain index.html, then puts it (with assets/ and projects/) on the
+# gh-pages branch, which GitHub Pages serves at:
+#   https://yahia-saleh-jo.github.io/portfolio/
 # ---------------------------------------------------------------------------
 name: Deploy to GitHub Pages
 
@@ -13,9 +15,7 @@ on:
   workflow_dispatch:        # lets you run it by hand from the Actions tab
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write           # needed to update the gh-pages branch
 
 concurrency:
   group: pages
@@ -24,9 +24,6 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Get the code
         uses: actions/checkout@v4
@@ -36,15 +33,14 @@ jobs:
           mkdir -p _site
           STATIC_SITE=1 php index.php > _site/index.html
           cp -r assets projects _site/
+          touch _site/.nojekyll   # serve files as they are
 
-      - name: Set up Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload the site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-      - name: Publish
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to the gh-pages branch
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
